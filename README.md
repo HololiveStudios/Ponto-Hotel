@@ -1,13 +1,38 @@
-# React + Vite
+# Ponto Hotel — Ponto digital de funcionários
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicação web de registro de ponto para funcionários de hotel, com login individual, marcação de entrada/saída e histórico em tempo real.
 
-Currently, two official plugins are available:
+## O que faz
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Login com e-mail e senha (Firebase Authentication).
+- Registro de ponto com data/hora, gravado na coleção `timeRecords` do Firestore por usuário.
+- Histórico dos registros do funcionário logado, atualizado em tempo real (`onSnapshot`), com destaque para os registros do dia.
+- Suporte a autenticação biométrica do aparelho (WebAuthn / `PublicKeyCredential`) quando disponível, com credencial guardada localmente.
+- Relógio ao vivo na tela de marcação.
 
-## Expanding the ESLint configuration
+## Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-# Ponto-Hotel
+- React + Vite
+- Firebase: Authentication, Cloud Firestore e Hosting (site `ponto-hotel`, pasta `dist`)
+- Tailwind CSS e Lucide React
+
+## Como rodar
+
+Pré-requisitos: Node.js e um projeto Firebase com Authentication (e-mail/senha) e Firestore. A configuração fica em `src/firebase.ts` — troque pelos dados do seu projeto.
+
+```bash
+npm install
+npm run dev
+```
+
+Build de produção:
+
+```bash
+npm run build
+```
+
+## Estrutura
+
+- `src/App.jsx` — sistema completo: login, marcação, histórico e biometria
+- `src/firebase.ts` — inicialização do Firebase
+- `firebase.json` — configuração do Firebase Hosting
